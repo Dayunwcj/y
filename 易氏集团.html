@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>易氏集团 | YI HOLDINGS</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#0a0b0d;
+  --ink-2:#101216;
+  --ink-3:#16191f;
+  --gold:#c9a253;
+  --gold-soft:#e2c88a;
+  --paper:#ece9e2;
+  --muted:#9a9a96;
+  --line:rgba(201,162,83,.18);
+  --serif:"Noto Serif SC",Songti SC,STSong,SimSun,serif;
+  --sans:"Noto Sans SC",PingFang SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+::selection{background:var(--gold);color:#0a0b0d}
+
+/* ===== 滚动进度条 ===== */
+#progress{
+  position:fixed;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,rgba(201,162,83,0),var(--gold));
+  z-index:200;
+}
+
+/* ===== 导航 ===== */
+header{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(10,11,13,.72);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{
+  max-width:1240px;margin:0 auto;padding:0 32px;
+  height:76px;display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand .name{display:flex;flex-direction:column;line-height:1.15}
+.brand .name b{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.16em}
+.brand .name i{font-style:normal;font-size:9px;letter-spacing:.34em;color:var(--gold);opacity:.85}
+.menu{display:flex;gap:38px}
+.menu a{
+  position:relative;font-size:14px;letter-spacing:.1em;color:#c8c6c0;
+  padding:6px 0;transition:color .3s;
+}
+.menu a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--gold);transition:width .35s ease;
+}
+.menu a:hover{color:var(--gold-soft)}
+.menu a:hover::after{width:100%}
+.nav-cta{
+  font-size:12.5px;letter-spacing:.14em;padding:10px 20px;
+  border:1px solid var(--line);color:var(--gold-soft);
+  transition:background .3s,color .3s,border-color .3s;
+}
+.nav-cta:hover{background:var(--gold);color:#0a0b0d;border-color:var(--gold)}
+.burger{display:none;width:26px;height:16px;flex-direction:column;justify-content:space-between;cursor:pointer}
+.burger span{height:1px;background:var(--paper);display:block}
+
+/* ===== 首屏 ===== */
+.hero{
+  position:relative;min-height:calc(100svh - 76px);
+  display:flex;align-items:center;overflow:hidden;
+  padding:90px 32px 70px;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(680px 520px at 76% 26%,rgba(201,162,83,.16),transparent 62%),
+    radial-gradient(900px 620px at 12% 88%,rgba(52,84,120,.20),transparent 66%);
+}
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 72%);
+}
+.hero-inner{position:relative;max-width:1240px;margin:0 auto;width:100%}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:11.5px;letter-spacing:.42em;color:var(--gold);
+  margin-bottom:34px;
+}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--gold);opacity:.6}
+h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(56px,10.4vw,140px);
+  line-height:.98;letter-spacing:.02em;
+  background:linear-gradient(175deg,#fdfaf2 8%,#d9c79c 52%,#8a7238 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 span{display:block}
+.hero h1 .en{
+  font-family:var(--sans);font-weight:200;font-size:clamp(12px,1.5vw,17px);
+  letter-spacing:.62em;color:#8d8b85;margin-top:26px;
+  -webkit-text-fill-color:#8d8b85;
+}
+.hero p.lead{
+  max-width:560px;margin-top:34px;font-size:16px;color:#b6b3ac;font-weight:300;
+  line-height:2;
+}
+.hero-actions{display:flex;align-items:center;gap:18px;margin-top:48px;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:15px 34px;background:var(--gold);color:#0a0b0d;
+  font-size:13.5px;letter-spacing:.16em;font-weight:500;
+  transition:transform .3s,box-shadow .3s,background .3s;
+}
+.btn-primary:hover{background:var(--gold-soft);transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,162,83,.28)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border:1px solid rgba(255,255,255,.16);
+  font-size:13.5px;letter-spacing:.14em;color:#d8d5ce;
+  transition:border-color .3s,color .3s,background .3s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(201,162,83,.06)}
+.hero-facts{
+  display:flex;gap:56px;flex-wrap:wrap;
+  margin-top:78px;padding-top:30px;border-top:1px solid rgba(255,255,255,.08);
+}
+.hero-facts div{display:flex;flex-direction:column;gap:6px}
+.hero-facts b{font-family:var(--serif);font-size:26px;font-weight:600;color:#f2eee4}
+.hero-facts span{font-size:11.5px;letter-spacing:.22em;color:#807e79}
+
+/* ===== 通用版块 ===== */
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.sec-num{font-size:11.5px;letter-spacing:.34em;color:var(--gold);display:block;margin-bottom:16px}
+h2{
+  font-family:var(--serif);font-weight:700;line-height:1.3;
+  font-size:clamp(30px,4vw,46px);letter-spacing:.02em;
+}
+.sec-head p{max-width:420px;font-size:14.5px;color:#8f8d87;line-height:2}
+
+/* ===== 关于 ===== */
+.about{padding:130px 0 120px;border-top:1px solid rgba(255,255,255,.06)}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:start}
+.about-text p{font-size:16px;line-height:2.15;color:#bbb8b1;margin-bottom:26px}
+.about-text p strong{font-weight:500;color:#f2eee4}
+.about-text .sign{
+  margin-top:40px;padding-top:26px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:16px;
+}
+.about-text .sign span{font-size:12px;letter-spacing:.2em;color:#7d7b76}
+.about-text .sign b{font-family:var(--serif);font-size:17px;color:var(--gold-soft);letter-spacing:.1em;font-weight:600}
+.values{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.08)}
+.value{
+  background:var(--ink);padding:30px 28px;
+  transition:background .35s,padding-left .35s;
+}
+.value:hover{background:var(--ink-3);padding-left:36px}
+.value-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.value-head b{font-family:var(--serif);font-size:20px;font-weight:600;color:#f0ece2}
+.value-head em{font-style:normal;font-size:10.5px;letter-spacing:.3em;color:var(--gold);opacity:.7}
+.value p{font-size:13.5px;color:#8b8983;line-height:1.95}
+
+/* ===== 产业 ===== */
+.business{padding:120px 0 130px;background:
+  radial-gradient(760px 420px at 84% 0%,rgba(201,162,83,.07),transparent 68%),
+  var(--ink-2);
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08)}
+.card{
+  position:relative;background:var(--ink-2);
+  padding:44px 34px 40px;overflow:hidden;
+  transition:background .4s;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s;
+}
+.card:hover{background:#0b0d11}
+.card:hover::before{transform:scaleX(1)}
+.card .no{font-size:11px;letter-spacing:.3em;color:#5f5d59;display:block;margin-bottom:26px}
+.card h3{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.04em;margin-bottom:8px}
+.card .en{font-size:10.5px;letter-spacing:.26em;color:var(--gold);opacity:.8;display:block;margin-bottom:22px}
+.card p{font-size:13.5px;color:#918f89;line-height:2}
+.card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.card .tags span{
+  font-size:11px;letter-spacing:.08em;color:#a5a29b;
+  border:1px solid rgba(255,255,255,.12);padding:4px 10px;
+}
+
+/* ===== 数据 ===== */
+.numbers{padding:110px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08)}
+.num{background:var(--ink);padding:46px 30px;text-align:center}
+.num b{
+  display:block;font-family:var(--serif);font-weight:700;
+  font-size:clamp(38px,4.6vw,58px);line-height:1;
+  background:linear-gradient(180deg,#f6f1e4,#b99b56);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.num b i{font-style:normal;font-size:.42em;margin-left:4px;letter-spacing:0}
+.num span{display:block;margin-top:16px;font-size:12px;letter-spacing:.24em;color:#807e79}
+
+/* ===== 历程 ===== */
+.timeline{padding:130px 0}
+.tl{position:relative;margin-top:20px;padding-left:12px}
+.tl::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(201,162,83,.05))}
+.tl-item{position:relative;padding:0 0 52px 54px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:7px;top:11px;width:11px;height:11px;
+  border-radius:50%;background:var(--ink);border:1px solid var(--gold);
+  box-shadow:0 0 0 5px rgba(201,162,83,.08);
+}
+.tl-item .yr{font-family:var(--serif);font-size:22px;color:var(--gold-soft);letter-spacing:.06em;display:block;margin-bottom:8px}
+.tl-item h4{font-size:16px;font-weight:500;color:#eae6dc;margin-bottom:8px;letter-spacing:.04em}
+.tl-item p{font-size:13.5px;color:#8a8882;max-width:620px;line-height:2}
+
+/* ===== 新闻 ===== */
+.news{padding:20px 0 130px}
+.news-list{border-top:1px solid rgba(255,255,255,.1)}
+.news-item{
+  display:grid;grid-template-columns:130px 1fr 120px;gap:32px;align-items:center;
+  padding:30px 6px;border-bottom:1px solid rgba(255,255,255,.1);
+  transition:background .35s,padding-left .35s;
+}
+.news-item:hover{background:rgba(255,255,255,.025);padding-left:18px}
+.news-item .date{font-size:12px;letter-spacing:.18em;color:#6f6d68}
+.news-item .title{font-size:15.5px;color:#dedad1;font-weight:400;line-height:1.7}
+.news-item .tag{
+  justify-self:end;font-size:11px;letter-spacing:.14em;color:var(--gold);
+  border:1px solid var(--line);padding:5px 12px;white-space:nowrap;
+}
+
+/* ===== 联系 ===== */
+.contact{padding:120px 0 100px;background:
+  radial-gradient(720px 420px at 50% 0%,rgba(201,162,83,.10),transparent 70%),var(--ink-2);
+  border-top:1px solid rgba(255,255,255,.06);text-align:center}
+.contact h2{margin-bottom:22px}
+.contact p{max-width:520px;margin:0 auto;color:#94928c;font-size:15px;line-height:2.1}
+.contact-info{display:flex;justify-content:center;gap:64px;flex-wrap:wrap;margin-top:56px}
+.contact-info div{display:flex;flex-direction:column;gap:8px}
+.contact-info span{font-size:11px;letter-spacing:.26em;color:#6f6d68}
+.contact-info b{font-family:var(--serif);font-size:17px;font-weight:500;color:#e8e4da;letter-spacing:.05em}
+
+/* ===== 页脚 ===== */
+footer{padding:56px 0 40px;border-top:1px solid rgba(255,255,255,.07);background:var(--ink)}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+.foot-brand{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.foot-brand b{font-family:var(--serif);font-size:17px;letter-spacing:.16em;font-weight:700}
+.foot-brand span{font-size:12px;color:#6c6a66;line-height:1.9}
+.foot-links{display:flex;gap:34px;flex-wrap:wrap}
+.foot-links a{font-size:12.5px;color:#8a8882;letter-spacing:.08em;transition:color .3s}
+.foot-links a:hover{color:var(--gold-soft)}
+.copy{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:11.5px;color:#5e5c58;letter-spacing:.06em}
+
+/* ===== 动效 ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 回到顶部 ===== */
+#top{
+  position:fixed;right:26px;bottom:26px;width:46px;height:46px;
+  border:1px solid var(--line);background:rgba(16,18,22,.9);
+  color:var(--gold-soft);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,background .3s,transform .3s;
+  backdrop-filter:blur(8px);z-index:90;
+}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{background:var(--gold);color:#0a0b0d;transform:translateY(-2px)}
+
+/* ===== 响应式 ===== */
+@media(max-width:980px){
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .news-item{grid-template-columns:1fr;gap:10px}
+  .news-item .tag{justify-self:start}
+}
+@media(max-width:720px){
+  .nav{padding:0 20px;height:66px}
+  .menu,.nav-cta{display:none}
+  .burger{display:flex}
+  .menu.open{
+    display:flex;flex-direction:column;gap:0;
+    position:absolute;top:66px;left:0;right:0;
+    background:rgba(10,11,13,.98);border-bottom:1px solid rgba(255,255,255,.08);
+    padding:12px 24px 22px;
+  }
+  .menu.open a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+  .hero{padding:60px 20px 60px;min-height:auto}
+  .wrap{padding:0 20px}
+  .cards{grid-template-columns:1fr}
+  .hero-facts{gap:30px;margin-top:52px}
+  .hero-facts b{font-size:21px}
+  .about,.business,.timeline,.contact{padding-top:82px;padding-bottom:82px}
+  .contact-info{gap:34px}
+  .sec-head{margin-bottom:42px}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ===== 导航 ===== -->
+<header>
+  <nav class="nav">
+    <a class="brand" href="#hero" aria-label="易氏集团首页">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" stroke="#c9a253" stroke-opacity=".55"/>
+        <path d="M14 15h20M14 24h13M14 33h20" stroke="#c9a253" stroke-width="2.2" stroke-linecap="square"/>
+        <circle cx="33" cy="24" r="3" stroke="#e2c88a" stroke-width="1.2"/>
+      </svg>
+      <span class="name">
+        <b>易氏集团</b>
+        <i>YI&nbsp;HOLDINGS</i>
+      </span>
+    </a>
+    <div class="menu" id="menu">
+      <a href="#about">关于易氏</a>
+      <a href="#business">产业矩阵</a>
+      <a href="#numbers">集团数据</a>
+      <a href="#history">发展历程</a>
+      <a href="#contact">联系我们</a>
+    </div>
+    <a class="nav-cta" href="#contact">合作洽谈</a>
+    <div class="burger" id="burger" aria-label="展开菜单"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="grid-bg"></div>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow reveal">EST. 1998 · 一家庞大的跨国集团</span>
+    <h1 class="reveal">
+      <span>易氏集团</span>
+      <span class="en">YI&nbsp;HOLDINGS&nbsp;&nbsp;GROUP</span>
+    </h1>
+    <p class="lead reveal">以易为尺，丈量未来。我们相信，真正庞大的企业不靠数字堆砌，而靠每一次把想象变成现实的耐心。</p>
+    <div class="hero-actions reveal">
+      <a class="btn-primary" href="#business"><span>探索产业版图</span><span>→</span></a>
+      <a class="btn-ghost" href="#about"><span>了解易氏</span></a>
+    </div>
+    <div class="hero-facts reveal">
+      <div><b>1998</b><span>集团创立</span></div>
+      <div><b>6</b><span>核心产业板块</span></div>
+      <div><b>66</b><span>业务覆盖国家与地区</span></div>
+      <div><b>12.6&nbsp;万</b><span>全球员工</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于 ===== -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">01 / 关于易氏</span>
+        <h2>把长远的生意，<br>做成长期的事业</h2>
+      </div>
+      <p>易氏集团是一家以能源、制造、数字科技与文化旅行为核心的综合性控股集团，总部设于虚构的「易城」。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>易氏集团创立于 1998 年，从一个不足二十人的小型贸易行起步。三十余年间，集团始终遵循同一条朴素的原则：<strong>先把它做对，再把它做大</strong>。</p>
+        <p>今天的易氏，业务横跨能源与新材料、高端制造、数字科技、医疗健康、文化旅行与航天探索六大板块，在全球 66 个国家与地区设有分支机构。但我们衡量自己的方式，从来不是资产表上的零的个数。</p>
+        <p>我们更在意：一座工厂是否让所在的城市变得更好，一项技术是否让普通人的一天轻一点，一段旅程是否值得被记住。</p>
+        <div class="sign">
+          <span>集团总裁</span>
+          <b>易洲泽</b>
+        </div>
+      </div>
+      <div class="values reveal">
+        <div class="value">
+          <div class="value-head"><b>守拙</b><em>HONEST</em></div>
+          <p><span>不追风口，只做难而正确的事。慢一点，但每一步都算数。</span></p>
+        </div>
+        <div class="value">
+          <div class="value-head"><b>致远</b><em>FAR-SIGHTED</em></div>
+          <p><span>以十年为单位思考，以季度为单位交付。</span></p>
+        </div>
+        <div class="value">
+          <div class="value-head"><b>共生</b><em>SYMBIOSIS</em></div>
+          <p><span>员工、伙伴、社区与自然，都是集团的股东。</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产业 ===== -->
+<section class="business" id="business">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">02 / 产业矩阵</span>
+        <h2>六大板块，<br>一条完整的价值链</h2>
+      </div>
+      <p>从地下的能源到天上的卫星，易氏试图在看似无关的行业之间，建立真正的连接。</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="no">01</span>
+        <h3>易氏能源</h3>
+        <span class="en">YI ENERGY</span>
+        <p><span>覆盖清洁发电、储能系统与新型材料，运营全球 41 座风、光、储一体化电站。</span></p>
+        <div class="tags"><span>清洁能源</span><span>储能</span><span>新材料</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="no">02</span>
+        <h3>易氏智造</h3>
+        <span class="en">YI INDUSTRIES</span>
+        <p><span>高端装备与精密部件制造商，为全球 300 余家工业客户提供柔性产线与核心模组。</span></p>
+        <div class="tags"><span>精密制造</span><span>工业自动化</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="no">03</span>
+        <h3>易氏数科</h3>
+        <span class="en">YI DIGITAL</span>
+        <p><span>企业级云、工业软件与数据智能，帮助传统产业完成一次安静的数字化升级。</span></p>
+        <div class="tags"><span>云计算</span><span>工业软件</span><span>数据智能</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="no">04</span>
+        <h3>易氏健康</h3>
+        <span class="en">YI HEALTH</span>
+        <p><span>聚焦创新医疗器械与基层医疗服务网络，让优质医疗资源下沉到县与乡镇。</span></p>
+        <div class="tags"><span>医疗器械</span><span>基层医疗</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="no">05</span>
+        <h3>易氏文旅</h3>
+        <span class="en">YI CULTURE</span>
+        <p><span>运营山野度假村落、城市文化空间与非遗工坊，把停留做成一门慢生意。</span></p>
+        <div class="tags"><span>度假村落</span><span>文化空间</span><span>非遗活化</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="no">06</span>
+        <h3>易氏航天</h3>
+        <span class="en">YI AEROSPACE</span>
+        <p><span>商业遥感卫星与低轨物联网星座，为农业、气象与应急提供分钟级地球观测。</span></p>
+        <div class="tags"><span>遥感卫星</span><span>卫星物联网</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 数据 ===== -->
+<section class="numbers" id="numbers">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:48px">
+      <div>
+        <span class="sec-num">03 / 集团数据</span>
+        <h2>一些并不重要的数字</h2>
+      </div>
+      <p>以下数据来自易氏集团《2025 年度报告》，仅供页面演示。</p>
+    </div>
+    <div class="nums">
+      <div class="num reveal"><b data-num="8888">0</b><span>总资产（亿元）</span></div>
+      <div class="num reveal"><b data-num="1024">0</b><span>年度营收（亿元）</span></div>
+      <div class="num reveal"><b data-num="126">0</b><span>全球员工（千人）</span></div>
+      <div class="num reveal"><b data-num="66">0</b><span>覆盖国家与地区</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 历程 ===== -->
+<section class="timeline" id="history">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">04 / 发展历程</span>
+        <h2>二十八年，<br>只走了三小步</h2>
+      </div>
+      <p>从一间 40 平米的办公室，到今天横跨六大板块的产业网络。</p>
+    </div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <span class="yr">1998</span>
+        <h4>易氏贸易行成立</h4>
+        <p><span>七个人，一间 40 平米的办公室，第一笔订单是一批五金配件。</span></p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2006</span>
+        <h4>进入能源领域</h4>
+        <p><span>建成第一座风电场，装机容量 4.9 万千瓦，此后二十年再未离开这条赛道。</span></p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2013</span>
+        <h4>成立智造与数科板块</h4>
+        <p><span>以「制造 + 软件」双线布局，开始向工业客户提供整体解决方案。</span></p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2018</span>
+        <h4>启动「山野计划」</h4>
+        <p><span>在十二个县域改建老村落，做成了易氏文旅的第一批度假村落。</span></p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2023</span>
+        <h4>首发遥感星座</h4>
+        <p><span>六颗高分辨率遥感卫星入轨，为农业与应急提供分钟级地球观测能力。</span></p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2026</span>
+        <h4>易氏控股完成重组</h4>
+        <p><span>六大板块整合为统一的产业控股平台，进入「一个易氏」的新阶段。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 新闻 ===== -->
+<section class="news">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">05 / 集团动态</span>
+        <h2>最近的几件事</h2>
+      </div>
+    </div>
+    <div class="news-list">
+      <a class="news-item reveal" href="#contact">
+        <span class="date">2026.11.08</span>
+        <span class="title">易氏能源第五座「风光储」一体化电站并网发电，年减碳约 62 万吨</span>
+        <span class="tag">集团要闻</span>
+      </a>
+      <a class="news-item reveal" href="#contact">
+        <span class="date">2026.09.21</span>
+        <span class="title">易氏数科发布工业智能体平台「易枢 2.0」，已接入 180 条产线</span>
+        <span class="tag">产品发布</span>
+      </a>
+      <a class="news-item reveal" href="#contact">
+        <span class="date">2026.07.03</span>
+        <span class="title">「山野计划」第七期落地，易氏文旅新增四座县域度假村落</span>
+        <span class="tag">社会责任</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="sec-num reveal">06 / 联系我们</span>
+    <h2 class="reveal">期待与您，<br>一起把一件事做长</h2>
+    <p class="reveal">无论是产业合作、技术共创还是媒体联络，易氏集团都欢迎一次坦诚的对话。我们通常会在两个工作日内回复。</p>
+    <div class="contact-info reveal">
+      <div><span>集团总机</span><b>+86 000-8888-8888</b></div>
+      <div><span>商务合作</span><b>partner@yi-holdings.example</b></div>
+      <div><span>集团总部</span><b>易城 · 易氏中心 88 层</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <b>易氏集团</b>
+        <span>YI HOLDINGS GROUP<br>以易为尺，丈量未来。</span>
+        <span style="color:#8a7238">※ 本网站为虚构作品，易氏集团及其下属机构、人物、数据均不存在。</span>
+      </div>
+      <div class="foot-links">
+        <a href="#about">关于易氏</a>
+        <a href="#business">产业矩阵</a>
+        <a href="#numbers">集团数据</a>
+        <a href="#history">发展历程</a>
+        <a href="#contact">联系我们</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 1998–2026 易氏集团（虚构）· 保留所有想象</span>
+      <span>浙ICP备 00000000 号（示例）</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 滚动进度 */
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p + '%';
+    topBtn.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 移动端菜单 */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A') menu.classList.remove('open');
+  });
+
+  /* 数字滚动 */
+  function runCount(el){
+    var target = parseFloat(el.getAttribute('data-num'));
+    var dur = 1500, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* 进入视口渐显 + 触发数字 */
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          var n = en.target.querySelector ? en.target.querySelector('b[data-num]') : null;
+          if(en.target.matches('.num') && !en.target.dataset.done){
+            en.target.dataset.done = '1';
+            var num = en.target.querySelector('b[data-num]');
+            if(num) runCount(num);
+          }
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.16, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el, i){
+      el.style.transitionDelay = Math.min(i % 6 * 60, 300) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('b[data-num]').forEach(runCount);
+  }
+})();
+</script>
+</body>
+</html>
